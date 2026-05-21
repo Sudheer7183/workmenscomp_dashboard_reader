@@ -1,0 +1,16 @@
+/**
+ * AuditAI — Main Stylesheet Entry Point
+ * =======================================
+ * Imports the four organized CSS layers in dependency order.
+ * Do NOT add rules directly here; put them in the appropriate layer file.
+ *
+ *   tokens.css     — CSS custom properties (:root) — edit tokens here
+ *   base.css       — reset, body, scrollbar, @keyframes
+ *   utilities.css  — single-purpose helper classes (.flex-center, .label-caps, etc.)
+ *   components.css — named component classes (.kpi-card, .policy-row, .badge, etc.)
+ */
+
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/utilities.css';
+@import './styles/components.css';

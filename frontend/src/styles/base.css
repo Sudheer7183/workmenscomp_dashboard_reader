@@ -1,0 +1,38 @@
+/**
+ * AuditAI — Base Styles
+ * ======================
+ * Reset, document defaults, scrollbar, and @keyframes.
+ * Every value references a token from tokens.css.
+ *
+ * Centralised here:
+ *   - Box-sizing reset (was in index.css)
+ *   - Body font/color/background (was in index.css)
+ *   - Scrollbar styling (was in index.css, used raw #cbd5e1)
+ *   - @keyframes spin (was duplicated in index.css AND injected inline by components)
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background:  var(--color-bg);
+  color:       var(--color-text-primary);
+  font-size:   var(--text-md);
+  line-height: 1.5;
+  min-height:  100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar — consistent thin style across the app */
+::-webkit-scrollbar          { width: 5px; height: 5px; }
+::-webkit-scrollbar-track    { background: var(--color-border-light); }
+::-webkit-scrollbar-thumb    { background: var(--color-border-faint); border-radius: var(--radius-xs); }
+
+/* Single @keyframes definition — Spinner.jsx references this; no inline injection needed */
+@keyframes spin { to { transform: rotate(360deg); } }

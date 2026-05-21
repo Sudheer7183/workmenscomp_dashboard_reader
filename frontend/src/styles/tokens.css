@@ -1,0 +1,150 @@
+/**
+ * AuditAI — Design Tokens
+ * ========================
+ * All CSS custom properties for the application in one place.
+ * This is the SINGLE SOURCE OF TRUTH for every design value.
+ *
+ * Why CSS custom properties (not just theme.js):
+ *   - Available natively to every CSS rule, utility class, and component style
+ *   - Overridable at any scope level for theming
+ *   - Dev-tools show resolved values in the computed panel
+ *   - theme.js re-exports these variable names so JS consumers stay in sync
+ *
+ * Naming convention:  --{category}-{variant}
+ * Categories: color, font, text, space, radius, shadow, transition, z, layout
+ */
+
+:root {
+
+  /* ── Brand ──────────────────────────────────────────────────────────────── */
+  --color-brand-navy:       #0A1628;
+  --color-brand-teal:       #0F6E56;
+  --color-brand-teal-dark:  #0D5E49;
+  --color-brand-teal-light: #5DCAA5;
+
+  /* ── Surface & Background ────────────────────────────────────────────────── */
+  --color-bg:              #F0F2F5;   /* page background */
+  --color-surface:         #ffffff;   /* cards, panels */
+  --color-surface-muted:   #F8FAFC;   /* metric tiles, table headers */
+  --color-surface-subtle:  #f8fafc;   /* dropdown hover, same value, named differently for intent */
+
+  /* ── Borders ─────────────────────────────────────────────────────────────── */
+  --color-border:          #e2e8f0;   /* standard border */
+  --color-border-light:    #f1f5f9;   /* row dividers, inner separators */
+  --color-border-faint:    #cbd5e1;   /* scrollbar thumb, disabled states */
+
+  /* ── Text ────────────────────────────────────────────────────────────────── */
+  --color-text-primary:    #0A1628;   /* headings, page titles */
+  --color-text-secondary:  #1e293b;   /* strong body text, insured names */
+  --color-text-body:       #334155;   /* normal body copy, table cells */
+  --color-text-muted:      #475569;   /* secondary labels, less-important text */
+  --color-text-faint:      #64748b;   /* captions, breadcrumbs, meta */
+  --color-text-placeholder:#94a3b8;   /* input placeholder, very faint labels */
+
+  /* ── Semantic — Red ──────────────────────────────────────────────────────── */
+  --color-red:             #dc2626;
+  --color-red-bg:          #fee2e2;
+  --color-red-border:      #fecaca;
+  --color-red-dark:        #991b1b;   /* badge text */
+  --color-red-deep:        #a32d2d;   /* status: cancelled */
+  --color-red-surface:     #fff5f5;   /* over-threshold card background */
+
+  /* ── Semantic — Green ────────────────────────────────────────────────────── */
+  --color-green:           #16a34a;
+  --color-green-bg:        #dcfce7;
+  --color-green-border:    #bbf7d0;
+  --color-green-dark:      #166534;   /* badge text */
+  --color-green-surface:   #f0fdf4;   /* under-threshold card background */
+
+  /* ── Semantic — Amber ────────────────────────────────────────────────────── */
+  --color-amber:           #d97706;
+  --color-amber-bg:        #fef3c7;
+  --color-amber-border:    #fde68a;
+  --color-amber-dark:      #92400e;   /* badge text */
+  --color-amber-status:    #ba7517;   /* status: pending cancellation */
+
+  /* ── Semantic — Blue ─────────────────────────────────────────────────────── */
+  --color-blue:            #2563eb;
+  --color-blue-bg:         #eff6ff;
+  --color-blue-border:     #bfdbfe;
+
+  /* ── Chart colours ───────────────────────────────────────────────────────── */
+  --color-chart-high:      #e24b4a;
+  --color-chart-medium:    #ef9f27;
+  --color-chart-low:       #0F6E56;   /* alias: brand teal */
+
+  /* ── Status badge colours ────────────────────────────────────────────────── */
+  --color-status-active:     #0F6E56;  /* alias: brand teal */
+  --color-status-inactive:   #888780;
+  --color-status-cancelled:  #a32d2d;
+  --color-status-pending:    #ba7517;
+
+  /* ── Typography ─────────────────────────────────────────────────────────── */
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', 'Fira Code', monospace;
+
+  /* Font-size scale — named by role, not by px value */
+  --text-xs:    9px;   /* badge dot, minimum legible */
+  --text-label: 10px;  /* UPPER-CASE section labels, table-header text */
+  --text-tag:   11px;  /* badges, chips, meta sub-text */
+  --text-sm:    12px;  /* secondary table data, small buttons */
+  --text-base:  13px;  /* primary table data, body copy */
+  --text-md:    14px;  /* root font-size, standard body */
+  --text-lg:    15px;  /* highlighted metric values in header */
+  --text-xl:    18px;  /* policy name heading */
+  --text-2xl:   20px;  /* page titles */
+  --text-3xl:   22px;  /* KPI card values */
+  --text-4xl:   32px;  /* variance threshold counts */
+
+  /* Font-weight scale */
+  --font-normal:   400;
+  --font-medium:   500;
+  --font-semibold: 600;
+  --font-bold:     700;
+
+  /* Letter-spacing scale */
+  --tracking-tight:  .03em;   /* nav brand */
+  --tracking-label:  .04em;   /* meta labels, badge-style text */
+  --tracking-wide:   .05em;   /* UPPER-CASE table headers */
+  --tracking-wider:  .06em;   /* KPI card labels */
+  --tracking-widest: .07em;   /* AI narrative label */
+
+  /* ── Spacing scale ───────────────────────────────────────────────────────── */
+  /* 4-px base grid */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+
+  /* ── Border-radius ───────────────────────────────────────────────────────── */
+  --radius-xs:   4px;   /* legend swatch, micro chips */
+  --radius-sm:   6px;   /* small buttons */
+  --radius-md:   8px;   /* inputs, filter selects, table inner wrap */
+  --radius-tab:  7px;   /* tab buttons */
+  --radius-lg:   12px;  /* cards, panels */
+  --radius-pill: 20px;  /* badges */
+
+  /* ── Shadows ─────────────────────────────────────────────────────────────── */
+  --shadow-card:     0 2px 12px rgba(0, 0, 0, .06);
+  --shadow-dropdown: 0 8px 24px rgba(0, 0, 0, .12);
+
+  /* ── Transitions ─────────────────────────────────────────────────────────── */
+  --transition-fast:  all .1s;
+  --transition-base:  all .15s;
+  --transition-bg:    background .1s;
+  --transition-shadow:box-shadow .15s;
+
+  /* ── Z-index ─────────────────────────────────────────────────────────────── */
+  --z-nav:      100;
+  --z-dropdown: 200;
+
+  /* ── Layout ──────────────────────────────────────────────────────────────── */
+  --page-max-width: 1200px;
+  --page-padding-x: 24px;
+  --page-padding-y: 20px;
+  --nav-height:     52px;
+}

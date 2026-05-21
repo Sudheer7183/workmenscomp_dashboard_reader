@@ -1,0 +1,438 @@
+/**
+ * AuditAI — Component Classes
+ * ============================
+ * CSS for every named, reusable UI component.
+ * These classes back the React components in src/components/ui/.
+ *
+ * Rules:
+ *   1. No raw hex values — every colour references a token.
+ *   2. Each block documents what it centralises and why.
+ *   3. Component-specific classes live here; one-off layout stays inline.
+ *
+ * Centralised here:
+ *   - .kpi-card        (was mixing CSS class + inline style object)
+ *   - .section-card    (base card shell, now shared by all panel cards)
+ *   - .policy-row      (table row hover — was using querySelector DOM mutation)
+ *   - .legend-row      (chart legend hover)
+ *   - .search-result-item (dropdown item hover)
+ *   - .badge           (inline status/risk chips)
+ *   - .nav-btn         (nav link buttons)
+ *   - .btn-primary     (dark filled button e.g. Review)
+ *   - .btn-outline     (ghost button)
+ *   - .filter-select   (STATUS / RISK / STATE dropdowns)
+ *   - .policy-number   (monospace teal underline policy identifier)
+ *   - .table-th        (sticky table header cells)
+ *   - .metric-tile     (F8FAFC background metric boxes)
+ *   - .tab-btn         (pill-style tab buttons)
+ */
+
+/* ── Cards ─────────────────────────────────────────────────────────────────── */
+
+/**
+ * .kpi-card
+ * Centralises: background, border, radius, padding, transition (were partly in CSS,
+ * partly in inline style object — now fully in CSS).
+ */
+.kpi-card {
+  background:    var(--color-surface);
+  border:        1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding:       var(--space-4);
+  transition:    var(--transition-shadow);
+}
+.kpi-card:hover { box-shadow: var(--shadow-card); }
+
+/**
+ * .section-card
+ * The white panel used by SectionCard.jsx throughout policy-detail tabs.
+ * Centralises: background, border, radius, padding, margin-bottom.
+ */
+.section-card {
+  background:    var(--color-surface);
+  border:        1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding:       var(--space-5);
+  margin-bottom: var(--space-4);
+}
+
+.section-card-header {
+  font-size:     var(--text-base);
+  font-weight:   var(--font-semibold);
+  color:         var(--color-text-primary);
+  margin-bottom: var(--space-4);
+  padding-bottom:var(--space-3);
+  border-bottom: 1px solid var(--color-border-light);
+  display:       flex;
+  align-items:   center;
+  justify-content: space-between;
+}
+
+/**
+ * .metric-tile
+ * Centralises: surface-muted background, radius, padding.
+ * Used in PremiumVarianceTab (×4) and PayrollVarianceTab (×7).
+ */
+.metric-tile {
+  background:    var(--color-surface-muted);
+  border-radius: var(--radius-md);
+  padding:       var(--space-3);
+}
+
+.metric-tile--small { padding: var(--space-2) var(--space-3); }
+
+.metric-tile__label {
+  font-size:      var(--text-label);
+  font-weight:    var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color:          var(--color-text-faint);
+  margin-bottom:  5px;
+  line-height:    1.3;
+}
+
+.metric-tile--small .metric-tile__label { font-size: var(--text-xs); margin-bottom: 4px; }
+
+.metric-tile__value {
+  font-size:          var(--text-xl);
+  font-weight:        var(--font-semibold);
+  color:              var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-tile--small .metric-tile__value { font-size: var(--text-lg); }
+
+/* ── Interactive rows ──────────────────────────────────────────────────────── */
+
+/**
+ * .policy-row
+ * Centralises: hover background for all <td> cells.
+ * Replaced querySelector + style.background DOM mutation.
+ */
+.policy-row td      { transition: var(--transition-bg); }
+.policy-row:hover td { background: var(--color-blue-bg) !important; }
+
+/**
+ * .legend-row
+ * Hover state for chart legend items in StatusDonutChart and RiskDonutChart.
+ */
+.legend-row {
+  transition:    var(--transition-bg);
+  border-radius: var(--radius-xs);
+  padding:       3px 6px;
+}
+.legend-row:hover { background: var(--color-border-light) !important; }
+
+/**
+ * .search-result-item
+ * Hover state for SearchDropdown items.
+ */
+.search-result-item {
+  transition:    var(--transition-bg);
+  padding:       var(--space-2) 14px;
+  border-bottom: 1px solid var(--color-border-light);
+  display:       flex;
+  align-items:   center;
+  justify-content: space-between;
+  cursor:        pointer;
+}
+.search-result-item:hover           { background: var(--color-surface-muted) !important; }
+.search-result-item:last-child      { border-bottom: none; }
+
+/* ── Badges ────────────────────────────────────────────────────────────────── */
+
+/**
+ * .badge
+ * Base chip style. Variant modifier classes set the colour pair.
+ * Centralises repeated inline style spreads in Badge.jsx.
+ */
+.badge {
+  display:     inline-flex;
+  align-items: center;
+  gap:         3px;
+  font-size:   var(--text-tag);
+  font-weight: var(--font-medium);
+  padding:     3px 8px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.badge--active   { background: var(--color-green-bg);  color: var(--color-green-dark);   }
+.badge--inactive { background: var(--color-border-light); color: var(--color-text-muted); }
+.badge--cancelled{
+  background: var(--color-red-bg);
+  color:      var(--color-red-dark);
+}
+.badge--pending  {
+  background: var(--color-amber-bg);
+  color:      var(--color-amber-dark);
+  border:     1px solid var(--color-amber-border);
+}
+.badge--low      { background: var(--color-green-bg);  color: var(--color-green-dark);  }
+.badge--medium   {
+  background: var(--color-amber-bg);
+  color:      var(--color-amber-dark);
+  border:     1px solid var(--color-amber-border);
+}
+.badge--high     {
+  background: var(--color-red-bg);
+  color:      var(--color-red-dark);
+  border:     1px solid var(--color-red-border);
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────────── */
+
+/**
+ * .btn-primary
+ * Dark filled button (e.g. "Review" in policy table).
+ * Centralises: background, color, font, padding, radius, cursor.
+ */
+.btn-primary {
+  background:    var(--color-brand-navy);
+  border:        none;
+  color:         var(--color-surface);
+  font-family:   var(--font-sans);
+  font-size:     var(--text-sm);
+  font-weight:   var(--font-medium);
+  padding:       6px 14px;
+  border-radius: var(--radius-sm);
+  cursor:        pointer;
+  transition:    var(--transition-base);
+}
+.btn-primary:hover { background: var(--color-brand-teal); }
+
+/**
+ * .btn-outline-teal
+ * Ghost/outline button with teal text (e.g. "View All Policies →").
+ */
+.btn-outline-teal {
+  background:    transparent;
+  border:        1px solid var(--color-border);
+  color:         var(--color-brand-teal);
+  font-family:   var(--font-sans);
+  font-size:     var(--text-sm);
+  font-weight:   var(--font-medium);
+  padding:       7px 16px;
+  border-radius: var(--radius-md);
+  cursor:        pointer;
+  transition:    var(--transition-base);
+}
+.btn-outline-teal:hover {
+  background:   var(--color-brand-teal);
+  color:        var(--color-surface);
+  border-color: var(--color-brand-teal);
+}
+
+/**
+ * .btn-outline-nav
+ * Nav-bar ghost button (Sign out, pagination controls, threshold "View →").
+ */
+.btn-outline-nav {
+  background:    transparent;
+  border:        1px solid var(--color-border);
+  color:         var(--color-text-muted);
+  font-family:   var(--font-sans);
+  font-size:     var(--text-base);
+  padding:       5px 12px;
+  border-radius: var(--radius-sm);
+  cursor:        pointer;
+  transition:    var(--transition-base);
+}
+.btn-outline-nav:hover  { color: var(--color-text-primary); }
+.btn-outline-nav:disabled { color: var(--color-border-faint); cursor: default; }
+
+/* ── Form controls ─────────────────────────────────────────────────────────── */
+
+/**
+ * .filter-select
+ * STATUS / RISK / STATE dropdowns in PolicyFilterBar.
+ * Centralises: border, radius, padding, font, color, background, cursor, outline.
+ */
+.filter-select {
+  border:        1px solid var(--color-border);
+  border-radius: var(--radius-tab);
+  padding:       5px 10px;
+  font-family:   var(--font-sans);
+  font-size:     var(--text-sm);
+  color:         var(--color-text-muted);
+  background:    var(--color-surface);
+  cursor:        pointer;
+  outline:       none;
+  transition:    var(--transition-base);
+}
+.filter-select:hover { border-color: var(--color-brand-teal); }
+
+/* ── Tables ────────────────────────────────────────────────────────────────── */
+
+/**
+ * .table-th
+ * Standard sticky table header cell.
+ * Centralises: background, padding, font-size, font-weight, letter-spacing,
+ * text-transform, color, border-bottom — repeated across PolicyTable,
+ * ClassCodeVarianceTab, ZeroPayrollTable, MissingPayrollTable.
+ */
+.table-th {
+  background:     var(--color-surface-muted);
+  padding:        8px 12px;
+  font-size:      var(--text-label);
+  font-weight:    var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color:          var(--color-text-faint);
+  border-bottom:  1px solid var(--color-border);
+  white-space:    nowrap;
+}
+
+.table-th--sticky {
+  position: sticky;
+  top:      0;
+  z-index:  5;
+}
+
+.table-th--right { text-align: right; }
+
+/**
+ * .table-td
+ * Standard body cell — padding and text colour.
+ * Applied to most <td> elements in policy and payroll tables.
+ */
+.table-td {
+  padding: 8px 12px;
+  color:   var(--color-text-body);
+}
+
+.table-td--right { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ── Nav ───────────────────────────────────────────────────────────────────── */
+
+/**
+ * .nav-root
+ * The sticky top navigation bar.
+ */
+.nav-root {
+  background:    var(--color-brand-navy);
+  display:       flex;
+  align-items:   center;
+  padding:       0 var(--page-padding-x);
+  height:        var(--nav-height);
+  gap:           16px;
+  position:      sticky;
+  top:           0;
+  z-index:       var(--z-nav);
+  box-shadow:    0 1px 0 rgba(255, 255, 255, .06);
+}
+
+/**
+ * .nav-link
+ * Dashboard / Policies navigation buttons.
+ * Active/hover states set via inline style driven by React state (useHover).
+ */
+.nav-link {
+  border:        none;
+  font-family:   var(--font-sans);
+  font-size:     var(--text-base);
+  padding:       6px 14px;
+  border-radius: var(--radius-sm);
+  cursor:        pointer;
+  transition:    var(--transition-base);
+}
+
+/* ── Policy number identifier ──────────────────────────────────────────────── */
+
+/**
+ * .policy-number
+ * Monospace teal underlined policy identifier used in table cells and headers.
+ * Was: inline style object repeated in PolicyTableRow and PolicyHeader.
+ */
+.policy-number {
+  font-family:         var(--font-mono);
+  font-size:           var(--text-sm);
+  color:               var(--color-brand-teal);
+  font-weight:         var(--font-medium);
+  text-decoration:     underline;
+  text-underline-offset: 2px;
+}
+
+/* ── Tab strip ─────────────────────────────────────────────────────────────── */
+
+/**
+ * .tab-strip
+ * Pill-style tab container for policy-detail tabs.
+ */
+.tab-strip {
+  display:       flex;
+  gap:           var(--space-1);
+  margin-bottom: var(--space-4);
+  background:    var(--color-border-light);
+  padding:       var(--space-1);
+  border-radius: var(--radius-lg);
+  width:         fit-content;
+}
+
+.tab-btn {
+  padding:       7px 16px;
+  border-radius: var(--radius-tab);
+  border:        none;
+  background:    none;
+  color:         var(--color-text-faint);
+  font-family:   var(--font-sans);
+  font-size:     var(--text-base);
+  font-weight:   var(--font-medium);
+  cursor:        pointer;
+  transition:    var(--transition-base);
+}
+
+.tab-btn--active {
+  background:  var(--color-surface);
+  color:       var(--color-text-primary);
+  box-shadow:  0 1px 3px rgba(0, 0, 0, .1);
+}
+
+/* ── Breadcrumb ────────────────────────────────────────────────────────────── */
+
+.breadcrumb {
+  display:       flex;
+  align-items:   center;
+  gap:           6px;
+  font-size:     var(--text-base);
+  color:         var(--color-text-faint);
+  margin-bottom: var(--space-4);
+}
+
+.breadcrumb__link {
+  background:  none;
+  border:      none;
+  color:       var(--color-brand-teal);
+  cursor:      pointer;
+  font-family: var(--font-sans);
+  font-size:   var(--text-base);
+  padding:     0;
+}
+
+.breadcrumb__sep     { color: var(--color-border-faint); }
+.breadcrumb__current { font-weight: var(--font-medium); color: var(--color-text-primary); }
+
+/* ── Error banner ──────────────────────────────────────────────────────────── */
+
+.error-banner {
+  background:    var(--color-red-surface);
+  border:        1px solid var(--color-red-border);
+  border-radius: var(--radius-md);
+  padding:       10px 16px;
+  color:         var(--color-red-dark);
+  font-size:     var(--text-base);
+  display:       flex;
+  align-items:   center;
+  gap:           var(--space-2);
+}
+
+/* ── Pagination ────────────────────────────────────────────────────────────── */
+
+.pagination {
+  padding:        12px 16px;
+  border-top:     1px solid var(--color-border-light);
+  display:        flex;
+  align-items:    center;
+  justify-content:space-between;
+  font-size:      var(--text-base);
+  color:          var(--color-text-faint);
+}

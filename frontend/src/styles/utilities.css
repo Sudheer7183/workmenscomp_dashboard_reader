@@ -1,0 +1,125 @@
+/**
+ * AuditAI — Utility Classes
+ * ==========================
+ * Single-purpose classes for patterns that recur across components.
+ * Using a class instead of repeating inline style objects means:
+ *   - One place to change a value
+ *   - Smaller JS bundles (string literals not duplicated per render)
+ *   - Readable className="" instead of long style={} spreads
+ *
+ * Centralised here:
+ *   - .sr-only, .mono, .truncate  (were in old index.css)
+ *   - .page-container             (padding + max-width repeated 5× across pages)
+ *   - .label-caps                 (10px uppercase 600 pattern, repeated 12×)
+ *   - .tabular-nums               (font-variant-numeric, repeated on every number cell)
+ *   - .flex-center, .flex-between (display:flex + alignItems repeated 35×)
+ *   - .meta-label, .meta-value    (policy header grid items)
+ *   - .section-divider            (border-top separator pattern)
+ */
+
+/* ── Accessibility ─────────────────────────────────────────────────────────── */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ── Text ──────────────────────────────────────────────────────────────────── */
+
+.mono    { font-family: var(--font-mono); }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/**
+ * .tabular-nums
+ * Applied to every numeric table cell and metric value.
+ * Prevents digit-width jitter when numbers change length.
+ * Was: fontVariantNumeric: 'tabular-nums' inline on ~20 elements.
+ */
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/**
+ * .label-caps
+ * The canonical "UPPER-CASE SECTION LABEL" style:
+ *   10 px · semibold · tracked · uppercase · faint color
+ * Was duplicated verbatim across: MetricTile, PolicyHeader, table headers,
+ * SubmissionSummary, PayrollReportsTab, SectionCard, KPICard — 12 sites.
+ */
+.label-caps {
+  font-size:      var(--text-label);
+  font-weight:    var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color:          var(--color-text-faint);
+  line-height:    1.3;
+}
+
+/* ── Layout ────────────────────────────────────────────────────────────────── */
+
+/**
+ * .page-container
+ * Wraps every page's root div — padding + centered max-width.
+ * Was repeated on Dashboard, PoliciesList, PolicyDetail, and error/loading states.
+ */
+.page-container {
+  padding:   var(--page-padding-y) var(--page-padding-x);
+  max-width: var(--page-max-width);
+  margin:    0 auto;
+}
+
+/* Flex helpers — replaces the most common display:flex combos */
+.flex         { display: flex; }
+.flex-center  { display: flex; align-items: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-col     { display: flex; flex-direction: column; }
+.flex-shrink-0 { flex-shrink: 0; }
+.flex-1        { flex: 1; }
+
+/* ── Spacing helpers ───────────────────────────────────────────────────────── */
+.gap-1  { gap: var(--space-1); }
+.gap-2  { gap: var(--space-2); }
+.gap-3  { gap: var(--space-3); }
+.gap-4  { gap: var(--space-4); }
+.gap-6  { gap: var(--space-6); }
+
+/* ── Structural dividers ───────────────────────────────────────────────────── */
+
+/**
+ * .section-divider
+ * Horizontal rule between section header and body.
+ * Was: borderTop: '1px solid #f1f5f9' inline, or paddingTop + borderTop together.
+ */
+.section-divider {
+  border-top: 1px solid var(--color-border-light);
+  padding-top: var(--space-4);
+  margin-top:  var(--space-4);
+}
+
+/* ── Loading state ─────────────────────────────────────────────────────────── */
+
+/**
+ * .loading-center
+ * Full-height centered flex container for Spinner + label.
+ * Was repeated verbatim in all 5 tab components.
+ */
+.loading-center {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  padding:         var(--space-10) var(--space-6);
+  gap:             var(--space-3);
+}
+
+/* ── Text color helpers ────────────────────────────────────────────────────── */
+.text-primary   { color: var(--color-text-primary);   }
+.text-secondary { color: var(--color-text-secondary); }
+.text-body      { color: var(--color-text-body);      }
+.text-muted     { color: var(--color-text-muted);     }
+.text-faint     { color: var(--color-text-faint);     }
+.text-teal      { color: var(--color-brand-teal);     }
+.text-red       { color: var(--color-red);            }
+.text-green     { color: var(--color-green);          }
+.text-amber     { color: var(--color-amber);          }
